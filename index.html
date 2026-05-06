@@ -6,137 +6,148 @@
     <title>The Room Cafe | Eti-Osa, Lagos</title>
     <style>
         :root {
-            --cafe-white: #ffffff;
-            --cafe-tan: #d2b48c;
-            --cafe-dark: #1a1a1a;
-            --gray-light: #f4f4f4;
+            --cafe-gold: #c2a673; /* Warmer tone from the lamps and honey */
+            --cafe-red: #bb3e28; /* Inspired by the delicious stew */
+            --white: #ffffff;
+            --dark: #111111;
+            --gray: #f9f9f9;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background-color: var(--cafe-white);
-            color: var(--cafe-dark);
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
             line-height: 1.6;
         }
 
-        /* Hero / Header */
+        /* VIBRANT HERO SECTION (IMAGE FOCUS) */
         header {
-            padding: 60px 20px;
-            text-align: center;
-            background-color: var(--cafe-white);
-            border-bottom: 1px solid var(--gray-light);
-        }
-
-        h1 { font-size: 2.5rem; text-transform: uppercase; letter-spacing: 4px; font-weight: 300; }
-        .tagline { color: var(--cafe-tan); font-weight: bold; margin-top: 10px; }
-
-        /* Quick Info Bar */
-        .contact-strip {
-            background: var(--cafe-dark);
-            color: white;
-            padding: 12px;
+            height: 90vh;
+            /* Use a placeholder image path; Replace 'hero-meal.jpg' with your actual filename */
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), 
+                        url('hero-meal.jpg') no-repeat center center/cover;
             display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-            font-size: 0.85rem;
-        }
-        .contact-strip a { color: var(--cafe-tan); text-decoration: none; }
-
-        /* Menu Section */
-        .container { max-width: 1100px; margin: auto; padding: 50px 20px; }
-        .section-header { text-align: center; margin-bottom: 40px; }
-        .section-header h2 { font-size: 1.8rem; text-transform: uppercase; border-bottom: 2px solid var(--cafe-tan); display: inline-block; padding-bottom: 5px; }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
+            flex-direction: column;
+            justify-content: flex-end; /* Pushes text to the bottom */
+            padding: 40px;
+            color: var(--white);
         }
 
-        .menu-item {
-            background: var(--gray-light);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: transform 0.3s ease;
+        header h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 300;
+            margin-bottom: 5px;
+            border-bottom: 3px solid var(--cafe-gold);
+            display: inline-block;
         }
-        .menu-item:hover { transform: translateY(-5px); }
-        
-        .item-info { padding: 20px; }
-        .item-info h3 { margin-bottom: 8px; font-size: 1.2rem; }
-        .item-info p { font-size: 0.9rem; color: #666; }
+        header p { font-size: 1.1rem; font-weight: 300; letter-spacing: 1px; }
 
-        /* Floating Action Button (WhatsApp) */
-        .whatsapp-float {
+        /* Navigation/Contact Strip */
+        .top-nav {
+            background-color: rgba(255,255,255,0.95);
+            padding: 15px;
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #25d366;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            top: 0;
+            width: 100%;
             z-index: 1000;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
+        .top-nav a { color: var(--dark); text-decoration: none; }
+        .top-nav a:hover { color: var(--cafe-red); }
 
-        footer { text-align: center; padding: 40px; background: var(--gray-light); margin-top: 50px; }
+        /* MAIN CONTENT CONTAINER */
+        .container { max-width: 1100px; margin: auto; padding: 100px 20px 60px; }
 
-        @media (max-width: 600px) {
-            h1 { font-size: 1.8rem; }
-            .contact-strip { flex-direction: column; align-items: center; gap: 5px; }
+        /* TEXT/ABOUT SECTION */
+        .intro {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 80px;
+            border-left: 3px solid var(--cafe-gold);
+            padding-left: 20px;
+        }
+        .intro h2 { font-size: 2.2rem; text-transform: uppercase; margin-bottom: 15px; font-weight: 300;}
+        .intro p { font-size: 1.1rem; color: #555; }
+
+        /* CONTACT & BOOKING (Clean Grid) */
+        .visit { background: var(--gray); padding: 50px; border-radius: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px;}
+        .visit h3 { color: var(--cafe-gold); text-transform: uppercase; margin-bottom: 10px; font-weight: 400;}
+        
+        .btn-booking {
+            grid-column: 1 / -1; /* spans both columns */
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 2px;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-booking:hover { background-color: var(--cafe-red); transform: translateY(-2px);}
+
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; background: var(--dark); color: #888; }
+
+        /* MOBILE OPTIMIZATION */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            header { height: 75vh; }
+            .top-nav { flex-direction: column; align-items: center; gap: 5px;}
+            .visit { grid-template-columns: 1fr; padding: 30px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="contact-strip">
-        <span>📍 190b Prince Ade Odedina St, Eti-Osa</span>
+    <div class="top-nav">
+        <span>The Room Cafe</span>
+        <span>📍 Eti-Osa, Lagos</span>
         <a href="tel:09082851609">📞 0908 285 1609</a>
     </div>
 
     <header>
-        <h1>The Room Cafe</h1>
-        <p class="tagline">MODERN DINING • COFFEE • LIFESTYLE</p>
+        <h1>The ROOM</h1>
+        <p>MODERN CUISINE | BRUNCH | LIFESTYLE</p>
     </header>
 
     <div class="container">
-        <section class="section-header">
-            <h2>Our Favorites</h2>
+        
+        <section class="intro">
+            <h2>Vibrant Flavors, Minimalist Setting</h2>
+            <p>From the heart of Eti-Osa, experience a curated menu where modern presentation meets bold, local taste. We focus on clean lines and exceptional ingredients.</p>
         </section>
 
-        <div class="menu-grid">
-            <div class="menu-item">
-                <div class="item-info">
-                    <h3>Nigerian Breakfast</h3>
-                    <p>Traditional breakfast platter with yam, plantain, and savory egg sauce.</p>
-                </div>
+        <section class="visit">
+            <div>
+                <h3>Location</h3>
+                <p>190b Prince Ade Odedina St,<br>Eti-Osa, Lagos 106104</p>
             </div>
-            <div class="menu-item">
-                <div class="item-info">
-                    <h3>Shrimp and Jollof Rice</h3>
-                    <p>Perfectly seasoned smoky Jollof rice topped with jumbo grilled shrimp.</p>
-                </div>
+            <div>
+                <h3>Hours</h3>
+                <p>Mon - Sat: 08:00 AM - 10:00 PM<br>Sun: 09:00 AM - 09:00 PM</p>
             </div>
-            <div class="menu-item">
-                <div class="item-info">
-                    <h3>Signature Pasta</h3>
-                    <p>Creamy, flavorful pasta options prepared with fresh local spices.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+            
+            <a href="https://wa.me/2349082851609" class="btn-booking">
+                Book a Table via WhatsApp
+            </a>
+        </section>
 
-    <a href="https://wa.me/2349082851609" class="whatsapp-float">
-        Book on WhatsApp
-    </a>
+    </div>
 
     <footer>
         <p>The Room Cafe, Lagos</p>
-        <p style="font-size: 0.7rem; margin-top: 10px;">&copy; 2026 Crafted for Professional Portfolio</p>
+        <p style="font-size: 0.7rem; margin-top: 10px;">All content belongs to respective owners. Site created for portfolio demonstration.</p>
     </footer>
 
 </body>
